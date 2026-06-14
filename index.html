@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سؤال من سولا</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe6e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            z-index: 5;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 150px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s ease, left 0.1s ease, top 0.1s ease;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+            z-index: 6;
+        }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            position: absolute;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+            z-index: 10;
+        }
+
+        .success-message {
+            display: none;
+            color: #d63384;
+            font-size: 2rem;
+            text-align: center;
+            animation: heartBeat 1s infinite;
+            z-index: 5;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <h1 id="question">سولا بيقولك: بتحبيني؟ 🥺❤️</h1>
+        
+        <div class="buttons-container">
+            <button id="yesBtn">آه بحبك 😍</button>
+            <button id="noBtn">لا مش بحبك 😢</button>
+        </div>
+    </div>
+
+    <div class="success-message" id="successMsg">
+        وأنا كمان بحبك جداً! 🥰 تعيشي وتدوسي "آه" دايماً ❤️
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContainer = document.getElementById('mainContainer');
+        const successMsg = document.getElementById('successMsg');
+
+        let yesScale = 1;
+
+        function moveNoButton() {
+            // حساب الأبعاد بناءً على حجم الشاشة بالكامل لحركة حرة تماماً
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 60) + 30;
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 60) + 30;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+
+            // تكبير زرار "آه بحبك"
+            yesScale += 0.2;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        // هروب الزرار في الكمبيوتر والموبايل
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // عند الضغط على زرار الموافقة
+        yesBtn.addEventListener('click', () => {
+            mainContainer.style.style.display = 'none';
+            // إخفاء الـ container تماماً وإظهار الرسالة
+            mainContainer.remove();
+            successMsg.style.display = 'block';
+            document.body.style.backgroundColor = '#ffb3b3';
+        });
+    </script>
+
+</body>
+</html>
