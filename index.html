@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سؤال من سولا</title>
+    <title>سؤال من احمد</title>
     <style>
         * {
             box-sizing: border-box;
@@ -75,17 +75,21 @@
         .success-message {
             display: none;
             color: #d63384;
-            font-size: 2rem;
+            font-size: 1.8rem;
             text-align: center;
+            line-height: 1.6;
+            padding: 20px;
             animation: heartBeat 1s infinite;
             z-index: 5;
+            max-width: 500px;
+            width: 90%;
         }
 
         @keyframes heartBeat {
             0% { transform: scale(1); }
-            14% { transform: scale(1.1); }
+            14% { transform: scale(1.05); }
             28% { transform: scale(1); }
-            42% { transform: scale(1.1); }
+            42% { transform: scale(1.05); }
             70% { transform: scale(1); }
         }
     </style>
@@ -93,7 +97,7 @@
 <body>
 
     <div class="container" id="mainContainer">
-        <h1 id="question">سولا بيقولك: بتحبيني؟ 🥺❤️</h1>
+        <h1 id="question">بقولك: بتحبيني يتوتي؟ 😔❤️</h1>
         
         <div class="buttons-container">
             <button id="yesBtn">آه بحبك 😍</button>
@@ -102,7 +106,7 @@
     </div>
 
     <div class="success-message" id="successMsg">
-        وأنا كمان بحبك جداً! 🥰 تعيشي وتدوسي "آه" دايماً ❤️
+        وأنا كمان بحبك أكيد مدوستيش "لا" يعني 😂❤️ ربنا يخليكي ليا وميحرمنيش منك أبداً يا حبيبي بحبك أكتر ومتزعليش مني يا كتكوتة.. أسف 🥺🌹
     </div>
 
     <script>
@@ -136,8 +140,7 @@
 
         // عند الضغط على زرار الموافقة
         yesBtn.addEventListener('click', () => {
-            mainContainer.style.style.display = 'none';
-            // إخفاء الـ container تماماً وإظهار الرسالة
+            // إخفاء الـ container تماماً وإظهار الرسالة الجديدة
             mainContainer.remove();
             successMsg.style.display = 'block';
             document.body.style.backgroundColor = '#ffb3b3';
